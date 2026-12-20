@@ -31,12 +31,10 @@ st.set_page_config(
 EMBED_MODEL_NAME = "BAAI/bge-small-en-v1.5"  # small, fast, open source (384 dims)
 
 PRESET_MODELS = [
-    "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
-    "meta-llama/llama-4-scout-17b-16e-instruct",
-    "qwen/qwen3-32b",
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
 ]
 CUSTOM_OPTION = "✏️ Custom model name..."
 
@@ -72,6 +70,10 @@ html, body, [class*="css"], .stApp { font-family: 'Poppins', sans-serif; }
 [data-testid="stMarkdownContainer"] h1,
 [data-testid="stMarkdownContainer"] h2,
 [data-testid="stMarkdownContainer"] h3,
+[data-testid="stMarkdownContainer"] h4,
+[data-testid="stMarkdownContainer"] h5,
+[data-testid="stMarkdownContainer"] h6,
+[data-testid="stMarkdownContainer"] strong,
 [data-testid="stWidgetLabel"] *,
 label, .stCaption, [data-testid="stCaptionContainer"] * { color: #e9eaff !important; }
 
@@ -186,13 +188,32 @@ label, .stCaption, [data-testid="stCaptionContainer"] * { color: #e9eaff !import
 }
 
 /* Inputs */
-div[data-baseweb="input"], div[data-baseweb="base-input"], div[data-baseweb="select"] > div {
-    background: rgba(255, 255, 255, .07) !important;
-    border-color: rgba(255, 255, 255, .18) !important;
+div[data-baseweb="input"], div[data-baseweb="base-input"],
+div[data-baseweb="select"] > div, div[data-baseweb="textarea"] {
+    background: #1d1b4a !important;
+    border-color: rgba(255, 255, 255, .22) !important;
     border-radius: 12px !important;
 }
-input, textarea, div[data-baseweb="select"] * { color: #ffffff !important; }
+input, textarea {
+    background: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #22d3ee !important;
+}
+input::placeholder, textarea::placeholder {
+    color: #9a9ed6 !important;
+    -webkit-text-fill-color: #9a9ed6 !important;
+    opacity: 1 !important;
+}
+div[data-baseweb="select"] * { color: #ffffff !important; }
+div[data-baseweb="select"] svg, div[data-baseweb="input"] svg { fill: #ffffff !important; color: #ffffff !important; }
+div[data-baseweb="input"] button { background: transparent !important; }
 div[data-baseweb="input"]:focus-within { border-color: #8b5cf6 !important; box-shadow: 0 0 0 2px rgba(139, 92, 246, .35); }
+
+/* Dropdown list of the model selector */
+div[data-baseweb="popover"], div[data-baseweb="popover"] ul, div[data-baseweb="menu"] { background: #1d1b4a !important; }
+div[data-baseweb="popover"] li, div[data-baseweb="popover"] li * { color: #ffffff !important; background: transparent !important; }
+div[data-baseweb="popover"] li:hover, div[data-baseweb="popover"] li[aria-selected="true"] { background: rgba(139, 92, 246, .4) !important; }
 
 /* Buttons */
 .stButton > button, .stDownloadButton > button {
@@ -225,7 +246,17 @@ div[data-baseweb="input"]:focus-within { border-color: #8b5cf6 !important; box-s
     border-color: #22d3ee;
 }
 [data-testid="stFileUploaderDropzone"] * { color: #e9eaff !important; }
-[data-testid="stFileUploaderDropzone"] button { color: #fff !important; }
+[data-testid="stFileUploaderDropzone"] button {
+    color: #fff !important;
+    background: #2a2766 !important;
+    border: 1px solid rgba(255, 255, 255, .25) !important;
+}
+[data-testid="stFileUploaderFile"], [data-testid="stFileUploaderFile"] > div {
+    background: #1d1b4a !important;
+    border-radius: 10px;
+}
+[data-testid="stFileUploaderFile"] * { color: #ffffff !important; }
+[data-testid="stFileUploaderFile"] svg { fill: #ffffff !important; }
 
 /* Chat */
 [data-testid="stChatMessage"] {
@@ -237,20 +268,37 @@ div[data-baseweb="input"]:focus-within { border-color: #8b5cf6 !important; box-s
     animation: fadeInUp .45s ease both;
 }
 [data-testid="stBottom"] > div { background: transparent; }
-[data-testid="stChatInput"] {
-    border-radius: 18px;
-    border: 1px solid rgba(139, 92, 246, .55);
-    background: rgba(20, 14, 55, .9);
+[data-testid="stChatInput"], [data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] div[data-baseweb="textarea"],
+[data-testid="stChatInput"] div[data-baseweb="base-input"] {
+    background: #1d1b4a !important;
+    border-radius: 18px !important;
 }
-[data-testid="stChatInput"] textarea { color: #fff !important; }
+[data-testid="stChatInput"] { border: 1px solid rgba(139, 92, 246, .65); }
+[data-testid="stChatInput"] textarea {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[data-testid="stChatInput"] button { background: linear-gradient(90deg, #8b5cf6, #ec4899) !important; }
+[data-testid="stChatInput"] button svg { fill: #ffffff !important; color: #ffffff !important; }
+
+/* Alerts */
+[data-testid="stAlert"] {
+    background: #2b1b4f !important;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 12px;
+}
+[data-testid="stAlert"] * { color: #ffffff !important; }
 
 /* Expander */
-[data-testid="stExpander"] {
+[data-testid="stExpander"], [data-testid="stExpander"] details {
     border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, .12);
-    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: #17153f !important;
 }
+[data-testid="stExpander"] summary { background: transparent !important; }
 [data-testid="stExpander"] summary * { color: #e9eaff !important; }
+[data-testid="stExpander"] svg { fill: #e9eaff !important; }
 
 .src {
     border-left: 3px solid #22d3ee;
@@ -372,15 +420,20 @@ def strip_think(text):
 
 
 def friendly_error(err):
-    msg = str(err).lower()
+    raw = str(err)
+    msg = raw.lower()
+    detail = f"\n\n`{raw[:300]}`"
     if "401" in msg or "invalid_api_key" in msg or "invalid api key" in msg:
         return ("🔑 The API key was rejected. Open the sidebar and paste your own "
-                "Groq API key (free at console.groq.com).")
-    if "429" in msg or "rate" in msg:
-        return "⏳ Rate limit reached. Wait a moment, or use your own API key from the sidebar."
-    if "model" in msg and ("not found" in msg or "decommission" in msg or "does not exist" in msg):
-        return "🤖 This model name is not available on Groq. Pick another model in the sidebar."
-    return f"⚠️ Something went wrong while calling Groq: {err}"
+                "Groq API key (free at console.groq.com)." + detail)
+    if "429" in msg or "rate limit" in msg or "rate_limit" in msg:
+        return "⏳ Rate limit reached. Wait a moment, or use your own API key from the sidebar." + detail
+    if "model" in msg and ("not found" in msg or "decommission" in msg
+                           or "does not exist" in msg or "not supported" in msg
+                           or "no access" in msg):
+        return ("🤖 Groq does not accept this model name with this key. Click "
+                "'Load models available to my key' in the sidebar and pick one." + detail)
+    return "⚠️ Something went wrong while calling Groq." + detail
 
 
 def get_default_key():
@@ -396,7 +449,7 @@ def get_default_key():
 # --------------------------------------------------------------------------
 # Session state
 # --------------------------------------------------------------------------
-defaults = {"index": None, "chunks": [], "stats": None, "messages": [], "doc_sig": None}
+defaults = {"index": None, "chunks": [], "stats": None, "messages": [], "doc_sig": None, "live_models": []}
 for k, v in defaults.items():
     st.session_state.setdefault(k, v)
 
@@ -427,7 +480,23 @@ with st.sidebar:
         st.markdown('<span class="pill bad">No key found. Add one above</span>', unsafe_allow_html=True)
 
     st.markdown("##### 🤖 Model")
-    choice = st.selectbox("Model", PRESET_MODELS + [CUSTOM_OPTION], label_visibility="collapsed")
+    model_options = st.session_state.live_models or PRESET_MODELS
+    choice = st.selectbox("Model", model_options + [CUSTOM_OPTION], label_visibility="collapsed")
+    if st.session_state.live_models:
+        st.caption(f"{len(st.session_state.live_models)} models loaded from your key")
+    if st.button("🔄 Load models available to my key"):
+        if not active_key:
+            st.warning("Add an API key first.")
+        else:
+            try:
+                ids = [m.id for m in Groq(api_key=active_key).models.list().data]
+                skip = ("whisper", "orpheus", "guard", "tts", "playai")
+                ids = [i for i in ids if not any(x in i for x in skip)]
+                ids.sort(key=lambda i: (i not in PRESET_MODELS, i))
+                st.session_state.live_models = ids
+                st.rerun()
+            except Exception as e:
+                st.error(friendly_error(e))
     if choice == CUSTOM_OPTION:
         model_name = st.text_input(
             "Custom model name",
@@ -604,13 +673,16 @@ if question:
             ]
 
             client = Groq(api_key=active_key)
-            stream = client.chat.completions.create(
+            kwargs = dict(
                 model=model_name,
                 messages=messages,
                 temperature=temperature,
-                max_tokens=1200,
+                max_tokens=2048,
                 stream=True,
             )
+            if "gpt-oss" in model_name:
+                kwargs["extra_body"] = {"reasoning_effort": "low"}
+            stream = client.chat.completions.create(**kwargs)
 
             box, full = st.empty(), ""
             for chunk in stream:
